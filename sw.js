@@ -1,10 +1,10 @@
 // Offline support: keeps a copy of the app on the phone.
-const CACHE = 'body-v1';
+const CACHE = 'body-v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'archivo.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
